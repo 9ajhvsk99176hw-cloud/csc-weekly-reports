@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  name      String
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Report {
+  id            String   @id @default(cuid())
+  fullName      String
+  phone         String
+  college       String
+  level         String
+  summaries     Int      @default(0)
+  registrations Int      @default(0)
+  lectures      Int      @default(0)
+  beneficiaries Int      @default(0)
+  forms         Int      @default(0)
+  solvedForms   Int      @default(0)
+  videos        Int      @default(0)
+  meetings      Int      @default(0)
+  visits        Int      @default(0)
+  seminars      Int      @default(0)
+  trips         Int      @default(0)
+  activities    String   @default("[]")
+  notes         String   @default("")
+  weekStart     DateTime @default(now())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Banner {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @default("")
+  imageUrl    String   @default("")
+  linkUrl     String   @default("")
+  active      Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
